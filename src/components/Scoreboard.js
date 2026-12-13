@@ -1,5 +1,5 @@
-export function renderScoreboard(scenario, answers) {
-  const ideal = scenario.idealAnswer;
+export function renderScoreboard(scenario, answers = {}) {
+  const ideal = (scenario.type === 'brief' && scenario.payload?.idealBrief) ? scenario.payload.idealBrief : (scenario.idealAnswer || {});
   let score = 0, maxScore = 0, breakdown = [];
 
   if (scenario.type === 'inbox') {
@@ -29,11 +29,19 @@ export function renderScoreboard(scenario, answers) {
     });
   }
   else if (scenario.type === 'travel') {
-    const checks = ['flight', 'hotel', 'visa', 'notifyBoard', 'bufferTime'];
-    checks.forEach(k => {
+    // Answers are keyed by issue ID: 1=flight, 2=visa, 3=hotel (see TravelFireDrill)
+    const mapping = [
+      { key: 'flight', id: '1' },
+      { key: 'visa', id: '2' },
+      { key: 'hotel', id: '3' },
+      { key: 'notifyBoard', id: 'notifyBoard' },
+      { key: 'bufferTime', id: 'bufferTime' },
+    ];
+    mapping.forEach(({ key, id }) => {
       maxScore += 20;
-      if (answers[k] === ideal[k]) score += 20;
-      breakdown.push({ label: k.charAt(0).toUpperCase() + k.slice(1), correct: answers[k] === ideal[k] ? 1 : 0, incorrect: 0, missed: 0, ideal: 1 });
+      const correct = answers[id] === ideal[key];
+      if (correct) score += 20;
+      breakdown.push({ label: key.charAt(0).toUpperCase() + key.slice(1), correct: correct ? 1 : 0, incorrect: 0, missed: 0, ideal: 1 });
     });
   }
   else if (scenario.type === 'decision') {
@@ -46,16 +54,18 @@ export function renderScoreboard(scenario, answers) {
   }
   else if (scenario.type === 'brief') {
     maxScore = 100;
-    const top3Match = (answers.top3 || '').toLowerCase().includes(ideal.top3[0].toLowerCase().split(':')[0]);
+    const a = answers || {};
+    const top3Arr = Array.isArray(a.top3) ? a.top3.join(' ') : (a.top3 || '');
+    const top3Match = top3Arr.toLowerCase().includes(ideal.top3[0].toLowerCase().split(':')[0]);
     if (top3Match) score += 30;
     breakdown.push({ label: 'Top 3 Coverage', correct: top3Match ? 1 : 0, incorrect: 0, missed: 0, ideal: 1 });
-    if (answers.decisions?.includes('d1')) { score += 20; breakdown.push({ label: 'Budget Decision', correct: 1, incorrect: 0, missed: 0, ideal: 1 }); }
+    if ((a.decisions || []).includes('d1')) { score += 20; breakdown.push({ label: 'Budget Decision', correct: 1, incorrect: 0, missed: 0, ideal: 1 }); }
     else { breakdown.push({ label: 'Budget Decision', correct: 0, incorrect: 0, missed: 1, ideal: 1 }); }
-    if (answers.decisions?.includes('d2')) { score += 20; breakdown.push({ label: 'CFO Decision', correct: 1, incorrect: 0, missed: 0, ideal: 1 }); }
+    if ((a.decisions || []).includes('d2')) { score += 20; breakdown.push({ label: 'CFO Decision', correct: 1, incorrect: 0, missed: 0, ideal: 1 }); }
     else { breakdown.push({ label: 'CFO Decision', correct: 0, incorrect: 0, missed: 1, ideal: 1 }); }
-    if (answers.travelNote && answers.travelNote.includes('UA931')) { score += 15; breakdown.push({ label: 'Travel Accuracy', correct: 1, incorrect: 0, missed: 0, ideal: 1 }); }
+    if (a.travelNote && a.travelNote.includes('UA931')) { score += 15; breakdown.push({ label: 'Travel Accuracy', correct: 1, incorrect: 0, missed: 0, ideal: 1 }); }
     else { breakdown.push({ label: 'Travel Accuracy', correct: 0, incorrect: 0, missed: 1, ideal: 1 }); }
-    if (answers.prepNotes && answers.prepNotes.length > 30) { score += 15; breakdown.push({ label: 'Prep Completeness', correct: 1, incorrect: 0, missed: 0, ideal: 1 }); }
+    if (a.prepNotes && a.prepNotes.length > 30) { score += 15; breakdown.push({ label: 'Prep Completeness', correct: 1, incorrect: 0, missed: 0, ideal: 1 }); }
     else { breakdown.push({ label: 'Prep Completeness', correct: 0, incorrect: 0, missed: 1, ideal: 1 }); }
   }
 

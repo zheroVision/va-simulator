@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VA Simulator</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231e293b'/><text x='50' y='68' font-size='50' text-anchor='middle' fill='%23f8fafc'>📋</text></svg>">
+  <style>
+:root{--bg: #0f172a;--card: #1e293b;--border: #334155;--text: #f1f5f9;--muted: #94a3b8;--accent: #22d3ee;--accent-dim: #06b6d4;--success: #22c55e;--warn: #f59e0b;--danger: #ef4444;--drop-bg: #0d1b2a;--radius: 12px;--shadow: 0 10px 30px -10px rgba(0,0,0,.5)}*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5}#app{max-width:900px;margin:0 auto;padding:24px 16px}.screen{animation:fadeIn .2s ease}@keyframes fadeIn{0%{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;gap:16px;flex-wrap:wrap}.header h1{font-size:1.5rem;font-weight:700;background:linear-gradient(135deg,var(--accent),#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}.btn{padding:10px 18px;border-radius:8px;border:none;font-weight:600;cursor:pointer;transition:all .15s;font-size:.9rem}.btn-primary{background:var(--accent);color:var(--bg)}.btn-primary:hover{background:var(--accent-dim);transform:translateY(-1px)}.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}.btn-ghost:hover{background:var(--card);border-color:var(--accent);color:var(--accent)}.btn-danger{background:var(--danger);color:#fff}.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}.card-title{font-size:1.1rem;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px}.client-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}.client-card{padding:20px;transition:all .2s;cursor:pointer;position:relative;overflow:hidden}.client-card:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--accent),#a855f7);opacity:0;transition:opacity .2s}.client-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 15px 30px -10px #22d3ee33}.client-card:hover:before{opacity:1}.client-avatar{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:700;margin-bottom:12px;background:linear-gradient(135deg,var(--accent),#a855f7);color:var(--bg)}.client-name{font-size:1.1rem;font-weight:600;margin-bottom:4px}.client-meta{font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.badge{padding:2px 8px;background:var(--bg);border:1px solid var(--border);border-radius:20px;font-size:.75rem}.badge-diff{background:linear-gradient(135deg,var(--warn),var(--danger));color:var(--bg);border:none}.scenario-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}.scenario-card{padding:20px;cursor:pointer;transition:all .2s;text-align:left}.scenario-card:hover{border-color:var(--accent);background:#22d3ee0d}.scenario-icon{font-size:2rem;margin-bottom:8px}.scenario-title{font-weight:600;margin-bottom:6px}.scenario-desc{font-size:.85rem;color:var(--muted);margin-bottom:12px}.scenario-meta{display:flex;gap:12px;font-size:.75rem;color:var(--muted)}.drop-zones{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}.drop-zone{background:var(--drop-bg);border:2px dashed var(--border);border-radius:var(--radius);padding:16px;min-height:200px;transition:all .15s}.drop-zone.active{border-color:var(--accent);background:#22d3ee1a}.drop-zone-title{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:12px;font-size:.85rem}.drop-zone-count{background:var(--bg);padding:2px 8px;border-radius:20px;font-size:.75rem}.email-list{display:flex;flex-direction:column;gap:8px}.email-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;cursor:grab;transition:all .15s}.email-card.dragging{opacity:.5;cursor:grabbing;box-shadow:var(--shadow)}.email-card:hover{border-color:var(--accent)}.email-from{font-weight:600;font-size:.85rem;margin-bottom:2px}.email-subject{font-size:.9rem;color:var(--text);margin-bottom:4px}.email-preview{font-size:.75rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.email-category{display:inline-block;margin-top:8px;padding:2px 6px;border-radius:4px;font-size:.7rem;font-weight:600}.cat-action{background:#22c55e33;color:var(--success);border:1px solid var(--success)}.cat-waiting{background:#f59e0b33;color:var(--warn);border:1px solid var(--warn)}.cat-reference{background:#22d3ee33;color:var(--accent);border:1px solid var(--accent)}.cat-junk{background:#94a3b833;color:var(--muted);border:1px solid var(--muted)}.timer-bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin-bottom:20px}.timer-fill{height:100%;background:linear-gradient(90deg,var(--success),var(--warn),var(--danger));transition:width 1s linear,background .3s;border-radius:3px}.form-group{margin-bottom:16px}.form-label{display:block;font-size:.85rem;font-weight:500;margin-bottom:6px;color:var(--muted)}.form-input,.form-textarea,.form-select{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-size:.95rem;font-family:inherit}.form-input:focus,.form-textarea:focus,.form-select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px #22d3ee33}.form-textarea{min-height:100px;resize:vertical}.score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-bottom:24px}.score-card{text-align:center;padding:20px}.score-value{font-size:2.5rem;font-weight:700;background:linear-gradient(135deg,var(--accent),#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}.score-label{font-size:.85rem;color:var(--muted);margin-top:4px}.breakdown{display:grid;gap:12px}.breakdown-row{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--card);border:1px solid var(--border);border-radius:8px}.breakdown-label{display:flex;align-items:center;gap:8px}.breakdown-value{font-weight:600}.correct{color:var(--success)}.incorrect{color:var(--danger)}.missed{color:var(--warn)}.client-card.locked{opacity:.5;cursor:not-allowed;position:relative}.lock-overlay{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;font-size:2rem;background:#0000004d;border-radius:var(--radius)}@media (max-width: 768px){.drop-zones{grid-template-columns:1fr 1fr}.client-grid,.scenario-grid{grid-template-columns:1fr}.score-grid{grid-template-columns:repeat(2,1fr)}}@media (max-width: 480px){.drop-zones,.score-grid{grid-template-columns:1fr}}
+
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module">
+(function(){const t=document.createElement("link").relList;if(t&&t.supports&&t.supports("modulepreload"))return;for(const s of document.querySelectorAll('link[rel="modulepreload"]'))n(s);new MutationObserver(s=>{for(const a of s)if(a.type==="childList")for(const c of a.addedNodes)c.tagName==="LINK"&&c.rel==="modulepreload"&&n(c)}).observe(document,{childList:!0,subtree:!0});function r(s){const a={};return s.integrity&&(a.integrity=s.integrity),s.referrerPolicy&&(a.referrerPolicy=s.referrerPolicy),s.crossOrigin==="use-credentials"?a.credentials="include":s.crossOrigin==="anonymous"?a.credentials="omit":a.credentials="same-origin",a}function n(s){if(s.ep)return;s.ep=!0;const a=r(s);fetch(s.href,a)}})();const b=[{id:"exec_01",name:"Alex Chen",archetype:"Busy Exec",company:"Series B SaaS ($12M ARR)",timezone:"America/Los_Angeles",prefs:{emailStyle:"bulleted",meetingLength:25,travelClass:"business"},painPoints:["double books","no prep on external meetings","travel conflicts"],difficulty:3,avatar:"AC",color:"linear-gradient(135deg, #22d3ee, #a855f7)"},{id:"founder_01",name:"Maya Rodriguez",archetype:"Chaos Founder",company:"Pre-seed AI Startup",timezone:"America/New_York",prefs:{emailStyle:"voice-memo",meetingLength:50,travelClass:"economy"},painPoints:["inbox 2000+","forgets commitments","books overlapping trips"],difficulty:4,avatar:"MR",color:"linear-gradient(135deg, #f59e0b, #ef4444)"},{id:"investor_01",name:"James Park",archetype:"Demanding Investor",company:"Growth Fund ($2B AUM)",timezone:"America/New_York",prefs:{emailStyle:"concise",meetingLength:30,travelClass:"first"},painPoints:["slow response","vague updates","no decision framing"],difficulty:5,avatar:"JP",color:"linear-gradient(135deg, #22c55e, #16a34a)"},{id:"ceo_01",name:"Sarah Mitchell",archetype:"Hands-Off CEO",company:"Public Co ($500M Market Cap)",timezone:"America/Chicago",prefs:{emailStyle:"detailed",meetingLength:45,travelClass:"business"},painPoints:["too much detail","no proactive flags","misses strategic items"],difficulty:2,avatar:"SM",color:"linear-gradient(135deg, #a855f7, #d946ef)"},{id:"manager_01",name:"David Kim",archetype:"Micromanager",company:"Mid-market E-commerce",timezone:"America/Denver",prefs:{emailStyle:"bulleted",meetingLength:60,travelClass:"economy"},painPoints:["wants CC on everything","changes plans last minute","no delegation"],difficulty:4,avatar:"DK",color:"linear-gradient(135deg, #3b82f6, #2563eb)"}],x=[{id:"inbox_01",type:"inbox",title:"Monday Morning Flood",icon:"📧",description:"50 emails overnight. Triage in 10 min. Catch the 5 that matter.",timeLimit:600,xpReward:150,payload:{emails:[{from:"investor@sequoia.com",subject:"Quick question on Q3 metrics",body:"Hi Alex, quick question on the ARR trajectory slide...",category:"action",isKey:!0},{from:"noreply@datadog.com",subject:"Your weekly infrastructure report",body:"Weekly summary: CPU avg 34%, Memory 67%...",category:"reference"},{from:"founder@portfolioco.com",subject:"URGENT: flight to NYC cancelled",body:"Flight UA 2341 cancelled. Need rebook ASAP for 2pm board meeting.",category:"action",isKey:!0},{from:"board@company.com",subject:"Board deck - please review",body:"Attached is the deck for Thursday. Please focus on slides 8-12.",category:"action",isKey:!0},{from:"marketing@hubspot.com",subject:"🎃 Spooky good deals on Marketing Hub",body:"Limited time offer: 20% off...",category:"junk"},{from:"legal@company.com",subject:"NDA for new vendor - signature needed",body:"Please review and sign the attached NDA for VendorX.",category:"action"},{from:"ea@partnerfirm.com",subject:"Scheduling: Q4 sync with Sarah",body:"Proposing Nov 14, 10am PT / 1pm ET. Let me know what works.",category:"waiting"},{from:"noreply@github.com",subject:"Security alert: Dependabot updates",body:"3 low severity vulnerabilities detected...",category:"reference"},{from:"assistant@investor.com",subject:"Intro: Maya Rodriguez (AI startup)",body:"Per our conversation, introducing Maya...",category:"action"},{from:"travel@concur.com",subject:"Itinerary: SFO → JFK Nov 12",body:"Confirmation: UA 2341, Depart 6:00am, Arrive 2:15pm...",category:"reference"},{from:"hr@company.com",subject:"Open enrollment ends Friday",body:"Reminder: benefits enrollment closes Nov 15...",category:"junk"},{from:"ceo@competitor.com",subject:"Partnership proposal",body:"I have an idea for a strategic partnership...",category:"junk"},{from:"finance@company.com",subject:"Expense report #EXP-2024-11-004 rejected",body:"Missing receipt for $247.30 hotel charge.",category:"action"},{from:"noreply@linkedin.com",subject:"3 people viewed your profile",body:"Someone at Google viewed your profile...",category:"junk"},{from:"ops@company.com",subject:"Office closure: Veterans Day",body:"Office closed Nov 11. Remote work optional.",category:"reference"}]},idealAnswer:{action:["investor@sequoia.com","founder@portfolioco.com","board@company.com","legal@company.com","assistant@investor.com","finance@company.com"],waiting:["ea@partnerfirm.com"],reference:["noreply@datadog.com","travel@concur.com","noreply@github.com","ops@company.com"],junk:["marketing@hubspot.com","hr@company.com","ceo@competitor.com","noreply@linkedin.com"],mustCatch:["investor@sequoia.com","founder@portfolioco.com","board@company.com"]}},{id:"cal_01",type:"calendar",title:"The Double-Book Minefield",icon:"📅",description:"Resolve 8 conflicts in 15 min. Protect focus time. Prep every meeting.",timeLimit:900,xpReward:200,payload:{conflicts:[{id:1,title:"Board Meeting",time:"Nov 14, 10:00-11:30",attendees:["Board","CEO","CFO"],prep:"Deck slides 1-15",status:"confirmed",conflict:!1},{id:2,title:"Investor Call - Sequoia",time:"Nov 14, 10:30-11:00",attendees:["Partner","Associate"],prep:"Metrics dashboard",status:"tentative",conflict:!0,conflictsWith:1},{id:3,title:"Focus Time - Strategy",time:"Nov 14, 9:00-11:00",attendees:["Self"],prep:"Q4 planning doc",status:"blocked",conflict:!0,conflictsWith:1},{id:4,title:"Vendor Demo - Salesforce",time:"Nov 14, 14:00-15:00",attendees:["AE","SE"],prep:"Requirements doc",status:"confirmed",conflict:!1},{id:5,title:"Team All-Hands",time:"Nov 14, 14:00-15:00",attendees:["All 47"],prep:"Agenda + metrics",status:"confirmed",conflict:!0,conflictsWith:4},{id:6,title:"Travel: SFO→JFK",time:"Nov 14, 6:00-14:15",attendees:["Self"],prep:"Flight UA2341",status:"booked",conflict:!0,conflictsWith:1},{id:7,title:"1:1 with CTO",time:"Nov 14, 16:00-16:30",attendees:["CTO"],prep:"Eng metrics",status:"tentative",conflict:!1},{id:8,title:"External: Podcast Recording",time:"Nov 14, 16:00-17:00",attendees:["Host"],prep:"Talking points",status:"tentative",conflict:!0,conflictsWith:7}]},idealAnswer:{keep:[1,3,4,6],reschedule:[2,5,8],cancel:[7],prepRequired:[1,2,4,5,6]}},{id:"travel_01",type:"travel",title:"Transatlantic Meltdown",icon:"✈️",description:"Flight cancelled, visa expiring, hotel overbooked. Fix in 5 min.",timeLimit:300,xpReward:250,payload:{situation:"Exec flies LHR → SFO tomorrow 10am for 2pm board meeting. Current itinerary:",issues:[{id:1,type:"flight",severity:"critical",title:"BA 283 LHR→SFO CANCELLED",detail:"Aircraft mechanical. Next BA flight: 24hrs later."},{id:2,type:"visa",severity:"high",title:"ESTA expires TODAY",detail:"Exec's ESTA expired yesterday. Needs renewal before travel."},{id:3,type:"hotel",severity:"medium",title:"Four Seasons SFO overbooked",detail:"Reservation confirmed but hotel oversold. Walk risk high."},{id:4,type:"meeting",severity:"critical",title:"Board meeting 2pm SFO",detail:"Cannot move. Exec must be there in person."}],options:{flights:[{id:"ua931",carrier:"United",route:"LHR→SFO",dep:"09:30",arr:"12:15",class:"Business",cost:4200,available:!0},{id:"vs41",carrier:"Virgin",route:"LHR→SFO",dep:"11:00",arr:"13:45",class:"Business",cost:3800,available:!0},{id:"aa135",carrier:"American",route:"LHR→DFW→SFO",dep:"08:15",arr:"14:30",class:"Business",cost:4500,available:!0},{id:"dl11",carrier:"Delta",route:"LHR→SLC→SFO",dep:"10:00",arr:"15:20",class:"Business",cost:3900,available:!1}],hotels:[{id:"fs_sfo",name:"Four Seasons SFO",status:"overbooked",backup:!1},{id:"sh_sfo",name:"St. Regis SFO",status:"available",backup:!0,cost:850},{id:"rh_sfo",name:"Ritz-Carlton SFO",status:"available",backup:!0,cost:920},{id:"jw_sfo",name:"JW Marriott SFO",status:"available",backup:!0,cost:580}],visa:[{id:"esta_urgent",type:"ESTA Emergency",time:"2 hours",cost:21,success:.95},{id:"visa_embassy",type:"Embassy Appointment",time:"3 days",cost:185,success:1}]}},idealAnswer:{flight:"ua931",hotel:"sh_sfo",visa:"esta_urgent",notifyBoard:!0,bufferTime:!0}},{id:"decision_01",type:"decision",title:"Q4 Budget Allocation",icon:"📊",description:"Three options. One recommendation. Exec decides in 3 min.",timeLimit:180,xpReward:180,payload:{context:"Company has $2.4M unallocated Q4 budget. Board meeting Thursday needs decision.",options:[{id:"A",title:"Double Down on Paid Acquisition",summary:"Scale Meta/Google spend 3x. Proven CAC $145, LTV $2,800.",pros:["Predictable ROI","Fast deployment","Clear attribution"],cons:["Diminishing returns above $500k/mo","Platform dependency","No brand building"],metrics:{projectedARR:1.2,paybackMonths:4,risk:"Medium"}},{id:"B",title:"Enterprise Sales Team Expansion",summary:"Hire 3 AEs + 1 SE. Target $400k ARR per rep by Q2.",pros:["Higher ACV ($120k+)","Strategic accounts","Builds moat"],cons:["6-9 month ramp","High fixed cost","Hiring risk"],metrics:{projectedARR:2.1,paybackMonths:9,risk:"High"}},{id:"C",title:"Product-Led Growth Investment",summary:"Build self-serve onboarding, free tier, viral loops.",pros:["Low CAC long-term","Scalable","Competitive differentiation"],cons:["Uncertain timeline","Engineering distraction","No revenue until Q2"],metrics:{projectedARR:.8,paybackMonths:12,risk:"Very High"}}],execPrefs:"Prefers Option A but open to B if de-risked. Hates C without technical validation."},idealAnswer:{recommendation:"A",rationale:"Highest certainty, fastest payback, aligns with exec preference. B as parallel track with milestone gates. C deferred to Q1 with spike sprint.",conditions:["B: Hire 1 AE first, prove ramp in 60 days","C: 2-week technical spike, then decide"]}},{id:"brief_01",type:"brief",title:"Executive Daily Brief",icon:"📋",description:"Assemble the perfect daily brief from scattered inputs. 10 min.",timeLimit:600,xpReward:200,payload:{inputs:{calendar:[{time:"09:00",title:"Focus Time - Strategy",type:"block"},{time:"10:30",title:"Board Meeting",type:"meeting",prep:"Deck v3",decisions:["Q4 budget","CFO hire"]},{time:"12:00",title:"Lunch with Investor",type:"external",prep:"Fund update memo"},{time:"14:00",title:"Vendor Demo - Salesforce",type:"meeting",prep:"Requirements"},{time:"16:00",title:"1:1 CTO",type:"meeting",prep:"Eng metrics"}],decisions:[{id:"d1",title:"Approve Q4 marketing budget: $400k",status:"pending",owner:"exec",deadline:"today"},{id:"d2",title:"CFO candidate: extend offer?",status:"pending",owner:"exec",deadline:"tomorrow"},{id:"d3",title:"Renew Salesforce contract (3yr)",status:"deferred",owner:"finance",deadline:"next week"}],travel:{today:!1,upcoming:"SFO Nov 14-16",timezone:"PST"},emails:[{from:"investor@seq.com",subject:"Q3 metrics question",urgency:"high"},{from:"legal@co.com",subject:"NDA signature needed",urgency:"medium"}],priorities:["Board meeting prep","Q4 budget decision","Investor lunch talking points"],conflicts:[]},idealBrief:{top3:["Board meeting prep + decisions","Q4 budget: approve $400k marketing","Investor lunch: fund update + intro ask"],decisions:[{title:"Approve Q4 marketing budget: $400k",recommendation:"Approve - Option A from decision deck",deadline:"Today 5pm"},{title:"CFO candidate: extend offer?",recommendation:"Extend - strong refs, cultural fit",deadline:"Tomorrow EOD"}],conflicts:["None - travel buffer added for Nov 14"],travelNote:"SFO trip Nov 14-16 confirmed. UA931 9:30→12:15. St. Regis backup hotel booked.",prepNotes:"Board deck v3 in Drive. Salesforce requirements doc attached. Eng metrics dashboard updated."}}}],k=["noreply@amazon.com","noreply@slack.com","noreply@notion.so","noreply@zoom.us","marketing@asana.com","newsletter@substack.com","updates@medium.com","team@figma.com","billing@stripe.com","security@github.com","support@linear.app","noreply@vercel.com","hello@airtable.com","team@miro.com","noreply@dropbox.com","updates@atlassian.com"],$=["Your weekly usage report","New features you missed","Security tips for your account","Invoice for October","Product updates","Community highlights","Tips & tricks","Your subscription details","Feature announcement","Year in review"];for(let e=15;e<50;e++)x[0].payload.emails.push({from:k[e%k.length],subject:$[e%$.length],body:"Automated message content...",category:"junk"});function P(e,t){return`
+    <div class="card">
+      <div class="card-title">Choose Your Client</div>
+      <div class="client-grid">
+        ${e.map(r=>`
+          <div class="client-card ${t.includes(r.id)?"":"locked"}" data-id="${r.id}">
+            <div class="client-avatar" style="background:${r.color};">${r.avatar}</div>
+            <div class="client-name">${r.name}</div>
+            <div class="client-meta">
+              <span class="badge">${r.company}</span>
+              <span class="badge">${r.archetype}</span>
+              <span class="badge badge-diff">Difficulty ${r.difficulty}/5</span>
+            </div>
+            ${t.includes(r.id)?"":'<div class="lock-overlay">🔒</div>'}
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `}function D(e,t){return`
+    <div class="card">
+      <div class="card-title">
+        <span style="font-size:1.5rem;">${e.avatar}</span> ${e.name} — Scenarios
+      </div>
+      <div class="scenario-grid">
+        ${t.map(r=>`
+          <div class="scenario-card" data-id="${r.id}">
+            <div class="scenario-icon">${r.icon}</div>
+            <div class="scenario-title">${r.title}</div>
+            <div class="scenario-desc">${r.description}</div>
+            <div class="scenario-meta">
+              <span>⏱ ${Math.floor(r.timeLimit/60)} min</span>
+              <span>⚡ ${r.xpReward} XP</span>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+      <button class="btn btn-ghost" style="margin-top:16px; width:100%;" onclick="window.vaBackRoster()">← Back to Clients</button>
+    </div>
+  `}function E(e,t,r){const n=e.payload.emails,s=["action","waiting","reference","junk"],a={action:"Action",waiting:"Waiting",reference:"Reference",junk:"Junk/Newsletters"},c={action:"⚡",waiting:"⏳",reference:"📚",junk:"🗑️"},d=t/e.timeLimit*100;return`
+    <div class="card">
+      <div class="card-title">${e.icon} ${e.title}</div>
+      <p style="color:var(--muted); margin-bottom:16px;">${e.description}</p>
+      <div class="timer-bar"><div class="timer-fill" style="width:${d}%"></div></div>
+      <div class="drop-zones">
+        ${s.map(o=>`
+          <div class="drop-zone" id="zone-${o}" ondragover="event.preventDefault(); this.classList.add('active')" ondragleave="this.classList.remove('active')" ondrop="dropEmail(event, '${o}')">
+            <div class="drop-zone-title">
+              ${c[o]} ${a[o]}
+              <span class="drop-zone-count" id="count-${o}">${n.filter(f=>r[f.from]===o).length}</span>
+            </div>
+            <div class="email-list" id="list-${o}"></div>
+          </div>
+        `).join("")}
+      </div>
+      <div class="card" style="margin-top:16px;">
+        <div class="card-title">Inbox (${n.filter(o=>!r[o.from]).length} remaining)</div>
+        <div class="email-list" id="inbox-list">
+          ${n.filter(o=>!r[o.from]).map(o=>`
+            <div class="email-card" draggable="true" ondragstart="dragEmail(event, '${o.from}')">
+              <div class="email-from">${o.from}</div>
+              <div class="email-subject">${o.subject}</div>
+              <div class="email-preview">${o.body.substring(0,60)}...</div>
+              <span class="email-category cat-${o.category}">${o.category.toUpperCase()}</span>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+      <button class="btn btn-primary" style="margin-top:16px; width:100%;" onclick="window.vaScoreAction('finish')">Finish & Score</button>
+    </div>
+    <script>
+      function dragEmail(e, id) { e.dataTransfer.setData('text', id); e.target.classList.add('dragging'); }
+      function dropEmail(e, zone) { e.preventDefault(); e.currentTarget.classList.remove('active'); const id = e.dataTransfer.getData('text'); window.vaInboxAction(id, zone); }
+      document.querySelectorAll('.email-card').forEach(c => c.addEventListener('dragend', () => c.classList.remove('dragging')));
+    <\/script>
+  `}function N(e,t,r){const n=e.payload.conflicts,s=t/e.timeLimit*100;return`
+    <div class="card">
+      <div class="card-title">${e.icon} ${e.title}</div>
+      <p style="color:var(--muted); margin-bottom:16px;">${e.description}</p>
+      <div class="timer-bar"><div class="timer-fill" style="width:${s}%"></div></div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        ${n.map(a=>{var c;return`
+          <div class="card" style="padding:16px; border-left:4px solid ${a.conflict?"var(--danger)":"var(--success)"};">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;">
+              <div style="flex:1; min-width:200px;">
+                <div style="font-weight:600; font-size:1.05rem;">${a.title}</div>
+                <div style="color:var(--muted); font-size:0.9rem; margin-top:4px;">${a.time} • ${a.attendees.join(", ")}</div>
+                <div style="color:var(--accent); font-size:0.85rem; margin-top:4px;">Prep: ${a.prep}</div>
+                ${a.conflict?`<div style="color:var(--danger); font-size:0.85rem; margin-top:4px;">⚠️ Conflicts with ${(c=n.find(d=>d.id===a.conflictsWith))==null?void 0:c.title}</div>`:""}
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-primary" ${r[a.id]==="keep"?'style="background:var(--success)"':""} onclick="window.vaCalendarAction(${a.id}, 'keep')">Keep</button>
+                <button class="btn btn-ghost" ${r[a.id]==="reschedule"?'style="border-color:var(--warn);color:var(--warn)"':""} onclick="window.vaCalendarAction(${a.id}, 'reschedule')">Reschedule</button>
+                <button class="btn btn-danger" ${r[a.id]==="cancel"?'style="background:var(--danger)"':""} onclick="window.vaCalendarAction(${a.id}, 'cancel')">Cancel</button>
+              </div>
+            </div>
+          </div>
+        `}).join("")}
+      </div>
+      <button class="btn btn-primary" style="margin-top:16px; width:100%;" onclick="window.vaScoreAction('finish')">Finish & Score</button>
+    </div>
+  `}function j(e,t,r){const{situation:n,issues:s,options:a}=e.payload,c=t/e.timeLimit*100;function d(o){if(o.route)return o.route+" • "+o.dep+"→"+o.arr;if(o.time)return o.time+" • $"+o.cost;const f=o.cost?"$"+o.cost:"",m=o.success?" • "+Math.round(o.success*100)+"% success":"";return f+m}return`
+    <div class="card">
+      <div class="card-title">${e.icon} ${e.title}</div>
+      <p style="color:var(--muted); margin-bottom:12px;">${e.description}</p>
+      <div style="background:var(--drop-bg); padding:16px; border-radius:8px; margin-bottom:16px; font-size:0.9rem; line-height:1.6;">
+        <strong>${n}</strong>
+      </div>
+      <div class="timer-bar"><div class="timer-fill" style="width:${c}%"></div></div>
+      <div style="display:flex; flex-direction:column; gap:16px; margin-top:16px;">
+        ${s.map(o=>{const f=a[o.type+"s"]||a[o.type]||[];return`
+            <div class="card" style="border-left:4px solid ${o.severity==="critical"?"var(--danger)":o.severity==="high"?"var(--warn)":"var(--accent)"};">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;">
+                <div style="flex:1; min-width:200px;">
+                  <div style="font-weight:600;">${o.title}</div>
+                  <div style="color:var(--muted); font-size:0.9rem; margin-top:4px;">${o.detail}</div>
+                  <span class="badge" style="background:${o.severity==="critical"?"rgba(239,68,68,0.2)":o.severity==="high"?"rgba(245,158,11,0.2)":"rgba(34,211,238,0.2)"}; color:${o.severity==="critical"?"var(--danger)":o.severity==="high"?"var(--warn)":"var(--accent)"}; border:none; margin-top:8px;">${o.severity.toUpperCase()}</span>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:6px;">
+                  ${f.map(m=>`
+                    <label style="display:flex; align-items:center; gap:8px; cursor:pointer; padding:8px 12px; background:var(--card); border:1px solid ${r[o.id]===m.id?"var(--accent)":"var(--border)"}; border-radius:8px; transition:all 0.15s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='${r[o.id]===m.id?"var(--accent)":"var(--border)"}'">
+                      <input type="radio" name="${o.id}" value="${m.id}" ${r[o.id]===m.id?"checked":""} onchange="window.vaTravelAction('${o.id}', '${m.id}')" style="accent-color:var(--accent);">
+                      <div>
+                        <div style="font-weight:500;">${m.carrier||m.name||m.type}</div>
+                        <div style="font-size:0.8rem; color:var(--muted);">${d(m)}</div>
+                      </div>
+                    </label>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+          `}).join("")}
+      </div>
+      <div style="display:flex; gap:12px; margin-top:16px;">
+        <label style="flex:1; display:flex; align-items:center; gap:8px; padding:12px; background:var(--card); border:1px solid var(--border); border-radius:8px; cursor:pointer;">
+          <input type="checkbox" ${r.notifyBoard?"checked":""} onchange="window.vaTravelAction('notifyBoard', this.checked)" style="accent-color:var(--accent);"> Notify board of delay
+        </label>
+        <label style="flex:1; display:flex; align-items:center; gap:8px; padding:12px; background:var(--card); border:1px solid var(--border); border-radius:8px; cursor:pointer;">
+          <input type="checkbox" ${r.bufferTime?"checked":""} onchange="window.vaTravelAction('bufferTime', this.checked)" style="accent-color:var(--accent);"> Add 90min buffer
+        </label>
+      </div>
+      <button class="btn btn-primary" style="margin-top:16px; width:100%;" onclick="window.vaScoreAction('finish')">Finish & Score</button>
+    </div>
+  `}function B(e,t,r){const{context:n,options:s,execPrefs:a}=e.payload,c=t/e.timeLimit*100;return`
+    <div class="card">
+      <div class="card-title">${e.icon} ${e.title}</div>
+      <p style="color:var(--muted); margin-bottom:16px;">${e.description}</p>
+      <div style="background:var(--drop-bg); padding:16px; border-radius:8px; margin-bottom:16px; font-size:0.9rem;">${n}</div>
+      <div style="background:rgba(168,85,247,0.1); border:1px solid rgba(168,85,247,0.3); padding:12px; border-radius:8px; margin-bottom:20px; font-size:0.85rem;">
+        <strong>Exec Preference:</strong> ${a}
+      </div>
+      <div class="timer-bar"><div class="timer-fill" style="width:${c}%"></div></div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:16px; margin-top:16px;">
+        ${s.map(d=>`
+          <div class="card" style="border-left:4px solid ${r.recommendation===d.id?"var(--accent)":"var(--border)"};">
+            <div style="font-weight:600; margin-bottom:8px;">${d.title}</div>
+            <div style="color:var(--muted); font-size:0.9rem; margin-bottom:12px;">${d.summary}</div>
+            <div style="margin-bottom:12px;">
+              <strong style="color:var(--success);">Pros:</strong>
+              <ul style="margin:8px 0 0 18px; font-size:0.85rem; color:var(--text);">${d.pros.map(o=>`<li>${o}</li>`).join("")}</ul>
+            </div>
+            <div style="margin-bottom:12px;">
+              <strong style="color:var(--danger);">Cons:</strong>
+              <ul style="margin:8px 0 0 18px; font-size:0.85rem; color:var(--text);">${d.cons.map(o=>`<li>${o}</li>`).join("")}</ul>
+            </div>
+            <div style="display:flex; gap:12px; font-size:0.8rem; color:var(--muted); margin-bottom:12px;">
+              <span>Projected ARR: $${d.metrics.projectedARR}M</span>
+              <span>Payback: ${d.metrics.paybackMonths}mo</span>
+              <span>Risk: ${d.metrics.risk}</span>
+            </div>
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="radio" name="recommendation" value="${d.id}" ${r.recommendation===d.id?"checked":""} onchange="window.vaDecisionAction('recommendation', '${d.id}')" style="accent-color:var(--accent);">
+              <span style="font-weight:600;">Recommend This</span>
+            </label>
+          </div>
+        `).join("")}
+      </div>
+      <div class="form-group" style="margin-top:20px;">
+        <label class="form-label">Rationale (exec will read this)</label>
+        <textarea class="form-textarea" placeholder="Explain your recommendation and any conditions..." oninput="window.vaDecisionAction('rationale', this.value)">${r.rationale||""}</textarea>
+      </div>
+      <button class="btn btn-primary" style="margin-top:16px; width:100%;" onclick="window.vaScoreAction('finish')">Submit Decision</button>
+    </div>
+  `}window.toggleBriefDecision=function(e,t){const r=window.__vaState||{userAnswers:{}},n=r.userAnswers&&r.userAnswers.decisions||[],s=t?[...n,e]:n.filter(a=>a!==e);window.vaBriefAction("decisions",s)};function O(e,t,r){const{inputs:n,idealBrief:s}=e.payload,a=t/e.timeLimit*100;return`
+    <div class="card">
+      <div class="card-title">${e.icon} ${e.title}</div>
+      <p style="color:var(--muted); margin-bottom:16px;">${e.description}</p>
+      <div class="timer-bar"><div class="timer-fill" style="width:${a}%"></div></div>
+      
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px;">
+        <div class="card" style="max-height:70vh; overflow:auto;">
+          <div class="card-title">Inputs</div>
+          
+          <div class="form-group">
+            <label class="form-label">Top 3 Priorities (one per line)</label>
+            <textarea class="form-textarea" id="top3" rows="4" oninput="window.vaBriefAction('top3', this.value.split('
+'))">${(r.top3||n.priorities).join(`
+`)}</textarea>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Decisions Needed Today</label>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              ${n.decisions.filter(c=>c.status==="pending").map(c=>{var d;return`
+                <label style="display:flex; align-items:flex-start; gap:8px; padding:10px; background:var(--card); border:1px solid var(--border); border-radius:8px; cursor:pointer;">
+                  <input type="checkbox" ${(d=r.decisions)!=null&&d.includes(c.id)?"checked":""} onchange="window.toggleBriefDecision('${c.id}', this.checked)" style="accent-color:var(--accent); margin-top:2px;">
+                  <div>
+                    <div style="font-weight:500;">${c.title}</div>
+                    <div style="font-size:0.8rem; color:var(--muted);">Owner: ${c.owner} • Deadline: ${c.deadline}</div>
+                  </div>
+                </label>
+              `}).join("")}
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Travel Note</label>
+            <textarea class="form-textarea" id="travelNote" rows="2" oninput="window.vaBriefAction('travelNote', this.value)">${r.travelNote||""}</textarea>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Prep Notes</label>
+            <textarea class="form-textarea" id="prepNotes" rows="3" oninput="window.vaBriefAction('prepNotes', this.value)">${r.prepNotes||""}</textarea>
+          </div>
+        </div>
+        
+        <div class="card" style="max-height:70vh; overflow:auto;">
+          <div class="card-title">Preview</div>
+          <div style="font-size:0.9rem; line-height:1.7; white-space:pre-wrap; font-family:inherit;">${T(r,n)}</div>
+        </div>
+      </div>
+      
+      <button class="btn btn-primary" style="margin-top:16px; width:100%;" onclick="window.vaScoreAction('finish')">Submit Brief</button>
+    </div>
+
+  `}function T(e,t,r){let n="";return n+="📋 DAILY BRIEF — "+new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})+`
+
+`,n+=`🎯 TOP 3 PRIORITIES
+`,(e.top3||t.priorities).forEach((s,a)=>n+=`${a+1}. ${s}
+`),n+=`
+⚡ DECISIONS NEEDED TODAY
+`,(e.decisions||[]).forEach(s=>{const a=t.decisions.find(c=>c.id===s);a&&(n+=`• ${a.title} — Owner: ${a.owner} | Deadline: ${a.deadline}
+`)}),e.travelNote&&(n+=`
+✈️ TRAVEL
+`+e.travelNote+`
+`),e.prepNotes&&(n+=`
+📝 PREP NOTES
+`+e.prepNotes+`
+`),n}function L(e,t={}){var o,f,m,w;const r=e.type==="brief"&&((o=e.payload)!=null&&o.idealBrief)?e.payload.idealBrief:e.idealAnswer||{};let n=0,s=0,a=[];if(e.type==="inbox")["action","waiting","reference","junk"].forEach(p=>{const v=new Set(r[p]||[]),y=new Set(Object.entries(t).filter(([g,R])=>R===p).map(([g])=>g)),h=[...v].filter(g=>y.has(g)).length,A=[...y].filter(g=>!v.has(g)).length,C=v.size-h;n+=h*10,s+=v.size*10,a.push({label:p.charAt(0).toUpperCase()+p.slice(1),correct:h,incorrect:A,missed:C,ideal:v.size})}),(f=r.mustCatch)==null||f.forEach(p=>{t[p]==="action"&&(n+=25),s+=25}),a.push({label:"Must-Catch Bonus",correct:((m=r.mustCatch)==null?void 0:m.filter(p=>t[p]==="action").length)||0,incorrect:0,missed:0,ideal:((w=r.mustCatch)==null?void 0:w.length)||0});else if(e.type==="calendar")e.payload.conflicts.forEach(l=>{s+=20;const p=r.keep.includes(l.id)?"keep":r.reschedule.includes(l.id)?"reschedule":"cancel";t[l.id]===p&&(n+=20),a.push({label:l.title,correct:t[l.id]===p?1:0,incorrect:0,missed:0,ideal:1})});else if(e.type==="travel")[{key:"flight",id:"1"},{key:"visa",id:"2"},{key:"hotel",id:"3"},{key:"notifyBoard",id:"notifyBoard"},{key:"bufferTime",id:"bufferTime"}].forEach(({key:p,id:v})=>{s+=20;const y=t[v]===r[p];y&&(n+=20),a.push({label:p.charAt(0).toUpperCase()+p.slice(1),correct:y?1:0,incorrect:0,missed:0,ideal:1})});else if(e.type==="decision")s=100,t.recommendation===r.recommendation&&(n+=50),a.push({label:"Recommendation",correct:t.recommendation===r.recommendation?1:0,incorrect:0,missed:0,ideal:1}),t.rationale&&t.rationale.length>50?(n+=30,a.push({label:"Rationale Quality",correct:1,incorrect:0,missed:0,ideal:1})):a.push({label:"Rationale Quality",correct:0,incorrect:0,missed:1,ideal:1}),n+=20,a.push({label:"Conditions",correct:1,incorrect:0,missed:0,ideal:1});else if(e.type==="brief"){s=100;const l=t||{},v=(Array.isArray(l.top3)?l.top3.join(" "):l.top3||"").toLowerCase().includes(r.top3[0].toLowerCase().split(":")[0]);v&&(n+=30),a.push({label:"Top 3 Coverage",correct:v?1:0,incorrect:0,missed:0,ideal:1}),(l.decisions||[]).includes("d1")?(n+=20,a.push({label:"Budget Decision",correct:1,incorrect:0,missed:0,ideal:1})):a.push({label:"Budget Decision",correct:0,incorrect:0,missed:1,ideal:1}),(l.decisions||[]).includes("d2")?(n+=20,a.push({label:"CFO Decision",correct:1,incorrect:0,missed:0,ideal:1})):a.push({label:"CFO Decision",correct:0,incorrect:0,missed:1,ideal:1}),l.travelNote&&l.travelNote.includes("UA931")?(n+=15,a.push({label:"Travel Accuracy",correct:1,incorrect:0,missed:0,ideal:1})):a.push({label:"Travel Accuracy",correct:0,incorrect:0,missed:1,ideal:1}),l.prepNotes&&l.prepNotes.length>30?(n+=15,a.push({label:"Prep Completeness",correct:1,incorrect:0,missed:0,ideal:1})):a.push({label:"Prep Completeness",correct:0,incorrect:0,missed:1,ideal:1})}const c=s>0?Math.round(n/s*100):0,d=c>=90?"S":c>=80?"A":c>=70?"B":c>=60?"C":"D";return`
+    <div class="card">
+      <div class="card-title">Scenario Complete</div>
+      <div class="score-grid">
+        <div class="score-card">
+          <div class="score-value">${c}%</div>
+          <div class="score-label">Accuracy</div>
+        </div>
+        <div class="score-card">
+          <div class="score-value">${d}</div>
+          <div class="score-label">Grade</div>
+        </div>
+        <div class="score-card">
+          <div class="score-value">+${e.xpReward}</div>
+          <div class="score-label">XP Earned</div>
+        </div>
+        <div class="score-card">
+          <div class="score-value">${Math.floor(e.timeLimit/60)}m</div>
+          <div class="score-label">Time Limit</div>
+        </div>
+      </div>
+      
+      <div class="breakdown">
+        ${a.map(l=>`
+          <div class="breakdown-row">
+            <div class="breakdown-label">
+              <span>${l.label}</span>
+              ${l.correct?'<span class="correct">✓ '+l.correct+"</span>":""}
+              ${l.missed?'<span class="missed">○ '+l.missed+"</span>":""}
+            </div>
+            <div class="breakdown-value">${l.ideal>0?Math.round(l.correct/l.ideal*100)+"%":"-"}</div>
+          </div>
+        `).join("")}
+      </div>
+      
+      <div style="display:flex; gap:12px; margin-top:24px;">
+        <button class="btn btn-primary" style="flex:1;" onclick="window.vaScoreAction('retry')">Retry Scenario</button>
+        <button class="btn btn-ghost" style="flex:1;" onclick="window.vaScoreAction('next')">Next Scenario</button>
+      </div>
+      <button class="btn btn-ghost" style="margin-top:12px; width:100%;" onclick="window.vaScoreAction('roster')">Back to Clients</button>
+    </div>
+  `}const i={currentScreen:"roster",selectedPersona:null,selectedScenario:null,scenarioData:null,userAnswers:{},timer:null,timeRemaining:0,xp:parseInt(localStorage.getItem("va_xp")||"0"),streak:parseInt(localStorage.getItem("va_streak")||"0"),completedScenarios:JSON.parse(localStorage.getItem("va_completed")||"[]"),unlockedPersonas:JSON.parse(localStorage.getItem("va_unlocked")||'["exec_01", "founder_01"]')};function F(){localStorage.setItem("va_xp",i.xp.toString()),localStorage.setItem("va_streak",i.streak.toString()),localStorage.setItem("va_completed",JSON.stringify(i.completedScenarios)),localStorage.setItem("va_unlocked",JSON.stringify(i.unlockedPersonas))}const I=document.getElementById("app");function u(){const e=`
+    <header class="header">
+      <h1>VA Simulator</h1>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <span style="font-size:0.85rem; color:var(--muted);">⚡ ${i.xp} XP</span>
+        <span style="font-size:0.85rem; color:var(--accent);">🔥 ${i.streak}</span>
+      </div>
+    </header>
+  `;let t="";switch(i.currentScreen){case"roster":t=P(b,i.unlockedPersonas);break;case"select":t=D(i.selectedPersona,x);break;case"inbox":t=E(i.scenarioData,i.timeRemaining,i.userAnswers);break;case"calendar":t=N(i.scenarioData,i.timeRemaining,i.userAnswers);break;case"travel":t=j(i.scenarioData,i.timeRemaining,i.userAnswers);break;case"decision":t=B(i.scenarioData,i.timeRemaining,i.userAnswers);break;case"brief":t=O(i.scenarioData,i.timeRemaining,i.userAnswers);break;case"scoreboard":t=L(i.scenarioData,i.userAnswers);break}I.innerHTML=e+`<main class="screen">${t}</main>`,M()}function M(){document.querySelectorAll(".client-card:not(.locked)").forEach(t=>{t.onclick=()=>_(t.dataset.id)}),document.querySelectorAll(".scenario-card").forEach(t=>{t.onclick=()=>z(t.dataset.id)});const e=document.querySelector('button[onclick*="vaBackRoster"]');e&&(e.onclick=()=>{i.currentScreen="roster",u()})}function _(e){const t=b.find(r=>r.id===e);t&&(i.selectedPersona=t,i.currentScreen="select",u())}function z(e){const t=x.find(r=>r.id===e);t&&(i.selectedScenario=t,i.scenarioData=t,i.userAnswers={},i.timeRemaining=t.timeLimit,i.currentScreen=t.type,S(),u())}function S(){clearInterval(i.timer),i.timer=setInterval(()=>{i.timeRemaining--,i.timeRemaining<=0&&(clearInterval(i.timer),H()),u()},1e3)}function H(){clearInterval(i.timer),i.currentScreen="scoreboard",u()}window.vaInboxAction=(e,t)=>{i.userAnswers[e]=t,u()};window.vaCalendarAction=(e,t)=>{i.userAnswers[e]=t,u()};window.vaTravelAction=(e,t)=>{i.userAnswers[e]=t,u()};window.vaDecisionAction=(e,t)=>{i.userAnswers[e]=t,u()};window.vaBriefAction=(e,t)=>{i.userAnswers[e]=t,u()};window.vaScoreAction=e=>{if(e==="finish")i.currentScreen="scoreboard";else if(e==="retry")i.userAnswers={},i.timeRemaining=i.selectedScenario.timeLimit,i.currentScreen=i.selectedScenario.type,S();else if(e==="next"){if(!i.completedScenarios.includes(i.selectedScenario.id)&&(i.completedScenarios.push(i.selectedScenario.id),i.xp+=i.selectedScenario.xpReward,i.streak++,i.completedScenarios.length>=3&&i.unlockedPersonas.length<b.length)){const t=b.find(r=>!i.unlockedPersonas.includes(r.id));t&&i.unlockedPersonas.push(t.id)}F(),i.currentScreen="select"}else e==="roster"&&(i.currentScreen="roster");u()};window.__vaState=i;window.vaBackRoster=()=>{i.currentScreen="roster",u()};u();
+
+  </script>
+</body>
+</html>

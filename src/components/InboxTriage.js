@@ -15,17 +15,17 @@ export function renderInboxTriage(scenario, timeRemaining, answers) {
           <div class="drop-zone" id="zone-${z}" ondragover="event.preventDefault(); this.classList.add('active')" ondragleave="this.classList.remove('active')" ondrop="dropEmail(event, '${z}')">
             <div class="drop-zone-title">
               ${zoneIcons[z]} ${zoneLabels[z]}
-              <span class="drop-zone-count" id="count-${z}">${emails.filter(e => answers[e.from + e.subject] === z).length}</span>
+              <span class="drop-zone-count" id="count-${z}">${emails.filter(e => answers[e.from] === z).length}</span>
             </div>
             <div class="email-list" id="list-${z}"></div>
           </div>
         `).join('')}
       </div>
       <div class="card" style="margin-top:16px;">
-        <div class="card-title">Inbox (${emails.filter(e => !answers[e.from + e.subject]).length} remaining)</div>
+        <div class="card-title">Inbox (${emails.filter(e => !answers[e.from]).length} remaining)</div>
         <div class="email-list" id="inbox-list">
-          ${emails.filter(e => !answers[e.from + e.subject]).map(e => `
-            <div class="email-card" draggable="true" ondragstart="dragEmail(event, '${e.from + e.subject}')">
+          ${emails.filter(e => !answers[e.from]).map(e => `
+            <div class="email-card" draggable="true" ondragstart="dragEmail(event, '${e.from}')">
               <div class="email-from">${e.from}</div>
               <div class="email-subject">${e.subject}</div>
               <div class="email-preview">${e.body.substring(0, 60)}...</div>

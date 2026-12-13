@@ -151,7 +151,9 @@ window.vaBriefAction = (field, value) => {
 };
 
 window.vaScoreAction = (action) => {
-  if (action === 'retry') {
+  if (action === 'finish') {
+    state.currentScreen = 'scoreboard';
+  } else if (action === 'retry') {
     state.userAnswers = {};
     state.timeRemaining = state.selectedScenario.timeLimit;
     state.currentScreen = state.selectedScenario.type;
@@ -173,6 +175,8 @@ window.vaScoreAction = (action) => {
   }
   render();
 };
+
+window.__vaState = state;
 
 window.vaBackRoster = () => {
   state.currentScreen = 'roster';

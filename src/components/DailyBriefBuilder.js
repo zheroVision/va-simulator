@@ -1,3 +1,11 @@
+// Module-scope handler (survives re-renders; innerHTML <script> never executes)
+window.toggleBriefDecision = function (id, checked) {
+  const state = window.__vaState || { userAnswers: {} };
+  const current = (state.userAnswers && state.userAnswers.decisions) || [];
+  const updated = checked ? [...current, id] : current.filter(x => x !== id);
+  window.vaBriefAction('decisions', updated);
+};
+
 export function renderDailyBriefBuilder(scenario, timeRemaining, answers) {
   const { inputs, idealBrief } = scenario.payload;
   const pct = (timeRemaining / scenario.timeLimit) * 100;
@@ -14,7 +22,7 @@ export function renderDailyBriefBuilder(scenario, timeRemaining, answers) {
           
           <div class="form-group">
             <label class="form-label">Top 3 Priorities (one per line)</label>
-            <textarea class="form-textarea" id="top3" rows="4" oninput="window.vaBriefAction('top3', this.value)">${(answers.top3 || inputs.priorities).join('\n')}</textarea>
+            <textarea class="form-textarea" id="top3" rows="4" oninput="window.vaBriefAction('top3', this.value.split('\n'))">${(answers.top3 || inputs.priorities).join('\n')}</textarea>
           </div>
           
           <div class="form-group">
@@ -22,7 +30,7 @@ export function renderDailyBriefBuilder(scenario, timeRemaining, answers) {
             <div style="display:flex; flex-direction:column; gap:8px;">
               ${inputs.decisions.filter(d => d.status === 'pending').map(d => `
                 <label style="display:flex; align-items:flex-start; gap:8px; padding:10px; background:var(--card); border:1px solid var(--border); border-radius:8px; cursor:pointer;">
-                  <input type="checkbox" ${answers.decisions?.includes(d.id) ? 'checked' : ''} onchange="toggleDecision('${d.id}', this.checked)" style="accent-color:var(--accent); margin-top:2px;">
+                  <input type="checkbox" ${answers.decisions?.includes(d.id) ? 'checked' : ''} onchange="window.toggleBriefDecision('${d.id}', this.checked)" style="accent-color:var(--accent); margin-top:2px;">
                   <div>
                     <div style="font-weight:500;">${d.title}</div>
                     <div style="font-size:0.8rem; color:var(--muted);">Owner: ${d.owner} • Deadline: ${d.deadline}</div>
@@ -51,13 +59,7 @@ export function renderDailyBriefBuilder(scenario, timeRemaining, answers) {
       
       <button class="btn btn-primary" style="margin-top:16px; width:100%;" onclick="window.vaScoreAction('finish')">Submit Brief</button>
     </div>
-    <script>
-      function toggleDecision(id, checked) {
-        const current = ${JSON.stringify(answers.decisions || [])};
-        const updated = checked ? [...current, id] : current.filter(x => x !== id);
-        window.vaBriefAction('decisions', updated);
-      }
-    </script>
+
   `;
 }
 
